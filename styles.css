@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  --accent: #0099FF;
+  --accent-ink: #006bab;
+  --accent-text: #071d2c;
+  --background: #f4f7fa;
+  --surface: #ffffff;
+  --glass: #ffffffde;
+  --field: #f4f7fa;
+  --hover: #e5eef5;
+  --text: #15202a;
+  --muted: #4a5967;
+  --border: #152a4029;
+  --shadow: 0 4px 24px #172f4414;
+  --scrim: #f4f7fae6;
+  --text-shadow: 0 1px 5px #fff;
+  --warning: #8a4b04;
+  --theme-transition: 220ms ease;
+  color: var(--text);
+  background-color: var(--background);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-light-theme]) {
+    color-scheme: dark;
+    --accent-ink: #52baff;
+    --background: #101214;
+    --surface: #1b1e21;
+    --glass: #1b1e21d9;
+    --field: #15181b;
+    --hover: #272d33;
+    --text: #f5f7f8;
+    --muted: #afb6bb;
+    --border: #ffffff24;
+    --shadow: 0 4px 24px #0003;
+    --scrim: #101214e6;
+    --text-shadow: 0 1px 6px #000;
+    --warning: #ffce84;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --theme-transition: 0ms; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+
+:root, body, .glass, .surface, .brand .icon, .primary, .muted, button, input {
+  transition: background-color var(--theme-transition), color var(--theme-transition),
+    border-color var(--theme-transition), box-shadow var(--theme-transition);
+}
+
+.icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-library { position: absolute; pointer-events: none; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(22px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 22px max(24px, env(safe-area-inset-left));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.brand > .icon { color: var(--accent-ink); }
+.utilities { display: flex; gap: 8px; }
+
+.glass, .surface {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.glass {
+  background-color: var(--glass);
+  backdrop-filter: blur(16px);
+}
+
+.surface { background-color: var(--surface); }
+.muted { color: var(--muted); }
+
+.utility {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+button.glass:not(:disabled):hover { background-color: var(--hover); }
+button:not(:disabled):active { transform: translateY(1px); }
+
+.primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+button.primary:not(:disabled):hover { filter: brightness(1.08); }
+
+.theme-toggle[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+@media (max-width: 600px), (max-height: 400px) {
+  .topbar {
+    padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  }
+
+  .brand { font-size: .9375rem; gap: 7px; }
+  .utility { width: 38px; height: 38px; }
+}
+
+body { min-height: 100dvh; }
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.clock-display {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 68px max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+#time {
+  border-radius: 18px;
+  padding: .18em .3em .24em;
+  font-size: max(1.5rem, min(11vw, 32vh));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+@media (max-height: 300px) {
+  .clock-display { padding-block: 62px 12px; }
+}
